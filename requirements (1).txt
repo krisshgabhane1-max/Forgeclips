@@ -1,0 +1,5 @@
+faster-whisper
+youtube-transcript-api
+yt-dlp
+pyav
+numpy

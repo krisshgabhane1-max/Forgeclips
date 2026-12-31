@@ -1,0 +1,39 @@
+# ClipForge Render Blueprint
+# Deploy with: render blueprint apply (after pushing to Git)
+# Or click: https://dashboard.render.com/blueprint/new?repo=https://github.com/aurenixk/clip-forge
+
+services:
+  - type: web
+    name: clipforge
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    # Health check endpoint
+    healthCheckPath: /api/health
+    # Environment variables - user must fill in Dashboard
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # Render automatically sets PORT - app reads it via os.environ.get("PORT")
+      - key: PORT
+        value: "8765"
+      # Bind to all interfaces (required for Render)
+      - key: HOST
+        value: "0.0.0.0"
+      # API Keys - sync: false means user sets in Dashboard
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+      # Optional: Custom settings
+      - key: DEFAULT_QUALITY
+        value: "720"
+      - key: DEFAULT_CAPTION_STYLE
+        value: "yellow-pop"
+
+# Note: For GPU encoding (NVENC), upgrade to paid plan and use GPU instance
+# See: https://docs.render.com/gpu-instances
